@@ -88,8 +88,8 @@ PlayerData* GetPlayer();
 void PlayerHitEnemy();			// 敵との接触
 void PlayerHitEnemyBullet();	// 敵の弾
 
-// ダメージを受ける（無敵中は無効。HPが0になると死亡）
-void PlayerTakeDamage(int damage);
+// ダメージを受ける（無敵中は無効。HPが0になると死亡）。invincibleTime は、被弾後の無敵時間（秒）。0なら無敵にならない
+void PlayerTakeDamage(int damage, float invincibleTime);
 
 // HPを回復する。回復したらtrue（HPが満タンのとき、または死亡中は何もせずfalse）
 bool PlayerHeal(int amount);

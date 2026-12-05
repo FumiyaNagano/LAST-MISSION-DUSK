@@ -22,7 +22,9 @@
 // プレイヤー設定関連
 #define PLAYER_DEFAULT_POS_X (100.0f)
 #define PLAYER_DEFAULT_POS_Y (300.0f)
-#define PLAYER_INVINCIBLE_TIME (3.0f)	// 被弾後の無敵時間（秒）。今は弾も接触も共通。弾は0秒、接触は1秒に分けると、連射武器の火力が活きる
+// 被弾後の無敵時間（秒）。弾は0.5秒（何体に撃たれても、受けるのは「1秒に2発まで」）、接触は1秒（密着して連続で削られないように）
+#define PLAYER_INVINCIBLE_TIME_BULLET	(0.5f)
+#define PLAYER_INVINCIBLE_TIME_CONTACT	(1.0f)
 // 1秒あたりの移動速度（ピクセル/秒）
 #define PLAYER_MOVE_SPEED (240.0f)
 // 射撃アニメーションを表示する残り時間（秒）
@@ -47,8 +49,8 @@
 #define PLAYER_MOVE_AREA_BOTTOM	(980.0f)
 
 // プレイヤーのHP
-#define PLAYER_HP (100)
-//#define PLAYER_HP (10000)	// デバッグ用HP設定（バランス確認のときは、100に戻す。回復アイテムの回復量や、ドロップ確率の基準は、HP100を想定している）
+#define PLAYER_HP (100)		// 回復アイテムの回復量や、ドロップ確率の基準は、HP100を想定している
+//#define PLAYER_HP (10000)	// デバッグ用HP設定（動作確認のときだけ、こちらに切り替える）
 
 // プレイヤー死亡エフェクトインターバル
 #define PLAYER_DEAD_EFFECT_INTERVAL (2)
@@ -501,7 +503,7 @@ void PlayerHitEnemy()
 
 		if (CheckRectRect(g_PlayerData.pos.x, g_PlayerData.pos.y, PLAYER_WIDTH, PLAYER_HEIGHT, e->pos.x, e->pos.y, e->width, e->height))
 		{
-			PlayerTakeDamage(e->contactDamage);
+			PlayerTakeDamage(e->contactDamage, PLAYER_INVINCIBLE_TIME_CONTACT);
 			break;
 		}
 	}
@@ -526,13 +528,13 @@ void PlayerHitEnemyBullet()
 
 		b->active = false;
 
-		PlayerTakeDamage(b->damage);
+		PlayerTakeDamage(b->damage, PLAYER_INVINCIBLE_TIME_BULLET);
 
 		break;	// 1フレームで受けるのは1発まで
 	}
 }
 
-void PlayerTakeDamage(int damage)
+void PlayerTakeDamage(int damage, float invincibleTime)
 {
 	if (!g_PlayerData.active) return;
 	if (g_PlayerData.invincibleTimer > 0.0f) return; // 無敵中は無効
@@ -544,9 +546,9 @@ void PlayerTakeDamage(int damage)
 		g_PlayerData.hp = 0;
 		PlayerDead();
 	}
-	else
+	else if (invincibleTime > 0.0f)
 	{
-		g_PlayerData.invincibleTimer = PLAYER_INVINCIBLE_TIME;
+		g_PlayerData.invincibleTimer = invincibleTime;
 	}
 }
 
