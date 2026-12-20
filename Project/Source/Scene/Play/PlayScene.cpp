@@ -10,6 +10,7 @@
 // #include "../../Effect/Effect.h"
 // #include "../../UIImage/UIImage.h"
 // #include "../../UIImage/UIText.h"
+#include "../../UIImage/Hud.h"
 // #include "../../Score/Score.h"
 #include "../../GameSetting/GameSetting.h"
 #include "../../Map/MapChip.h"
@@ -43,6 +44,8 @@ void LoadPlayScene()
 	LoadBullet();
 
 	LoadWeaponDrop();
+
+	LoadHud();
 
 	LoadBlock();
 
@@ -102,6 +105,8 @@ void DrawPlayScene()
 
 	DrawBullet();
 
+	DrawHud();
+
 	DrawPlayerAim();
 }
 
@@ -116,6 +121,8 @@ void FinPlayScene()
 	FinBullet();
 
 	FinWeaponDrop();
+
+	FinHud();
 
 	FinBlock();
 }

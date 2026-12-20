@@ -129,6 +129,9 @@
     <ClCompile Include="Source\UIImage\UIText.cpp">
       <Filter>Source\UIImage</Filter>
     </ClCompile>
+    <ClCompile Include="Source\UIImage\Hud.cpp">
+      <Filter>Source\UIImage</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\BackGround\BackGround.h">
@@ -204,6 +207,9 @@
       <Filter>Source\Aim</Filter>
     </ClInclude>
     <ClInclude Include="Source\UIImage\UIText.h">
+      <Filter>Source\UIImage</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UIImage\Hud.h">
       <Filter>Source\UIImage</Filter>
     </ClInclude>
   </ItemGroup>

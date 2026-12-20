@@ -49,8 +49,8 @@
 #define PLAYER_MOVE_AREA_BOTTOM	(980.0f)
 
 // プレイヤーのHP
-#define PLAYER_HP (100)		// 回復アイテムの回復量や、ドロップ確率の基準は、HP100を想定している
-//#define PLAYER_HP (10000)	// デバッグ用HP設定（動作確認のときだけ、こちらに切り替える）
+//#define PLAYER_HP (100)		// 回復アイテムの回復量や、ドロップ確率の基準は、HP100を想定している
+#define PLAYER_HP (10000)	// デバッグ用HP設定（動作確認のときだけ、こちらに切り替える）
 
 // プレイヤー死亡エフェクトインターバル
 #define PLAYER_DEAD_EFFECT_INTERVAL (2)

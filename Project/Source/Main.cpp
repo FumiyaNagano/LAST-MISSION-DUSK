@@ -1,8 +1,6 @@
 #include "DxLib.h"
 #include "GameSetting/GameSetting.h"
 #include "FPS/FPS.h"
-#include "Player/Player.h"
-#include "Weapon/WeaponDrop.h"
 #include "Input/Input.h"
 #include "Scene/SceneManager.h"
 #include "Sound/SoundManager.h"
@@ -44,9 +42,9 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 	// UIはゲーム起動と同時に初期化、ロード
 	//InitUIText();
 
-	InitFPS();
+	ChangeFont("Lucida Sans Typewriter");
 
-	float s_updateMs = 0.0f, s_flipMs = 0.0f, s_waitMs = 0.0f;
+	InitFPS();
 
 	while (ProcessMessage() >= 0)
 	{
@@ -64,31 +62,6 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 
 		// FPS値描画
 		DrawFPS();
-
-		// デバッグ用
-		ChangeFont("Lucida Sans Typewriter");
-		DrawFormatString(0, 60, GetColor(255, 255, 255), "HP: %d  inv: %.2f",
-			GetPlayer()->hp, GetPlayer()->invincibleTimer);
-		int dropCount = 0;
-		for (int i = 0; i < WEAPON_DROP_MAX; i++)
-		{
-			if (GetWeaponDrop(i)->active) dropCount++;
-		}
-		DrawFormatString(0, 220, GetColor(255, 255, 0), "drops: %d", dropCount);
-		const WeaponState* g = &GetPlayer()->gun;
-		if (g->reserve == WEAPON_AMMO_INFINITE)
-		{
-			DrawFormatString(0, 140, GetColor(255, 255, 255), "AMMO: %d / INF", g->magazine);
-		}
-		else
-		{
-			DrawFormatString(0, 140, GetColor(255, 255, 255), "AMMO: %d / %d", g->magazine, g->reserve);
-		}
-
-		if (WeaponIsReloading(g))
-		{
-			DrawFormatString(0, 160, GetColor(255, 255, 0), "RELOADING %.0f%%", WeaponReloadProgress(g) * 100.0f);
-		}
 
 		// 画面フリップ
 		ScreenFlip();
