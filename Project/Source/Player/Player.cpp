@@ -195,11 +195,6 @@ void StartPlayer()
 	g_PlayerData.state = PLAYER_STATE_IDLE;
 	g_PlayerData.animFrame = 0;
 	g_PlayerData.animTimer = 0.0f;
-
-	// HPのUI生成
-	//char text[256];
-	//sprintf_s(text, PLAYER_HP_STRING, g_PlayerData.hp);
-	//g_PlayerData.hpText = CreateUIText(60.0f, 900.0f, text);
 }
 
 // 狙いが上向きか（上向き専用のアニメーション・銃口を使うか）
@@ -332,13 +327,20 @@ void StepPlayer()
 	// 射撃
 	const WeaponDef* weapon = GetWeaponDef(g_PlayerData.gun.type);
 
-	// 発射間隔・リロードを進める
+	// リロードが始まった瞬間にSEを鳴らすため、前の状態を覚えておく
+	bool wasReloading = WeaponIsReloading(&g_PlayerData.gun);
 	WeaponUpdate(&g_PlayerData.gun, GetDeltaTime());
 
 	// 手動リロード（Rキー）
 	if (CheckHitKey(KEY_INPUT_R))
 	{
 		WeaponStartReload(&g_PlayerData.gun);
+	}
+
+	// リロードが始まったフレームだけ鳴らす（Rキーも、弾倉が空での自動リロードも）
+	if (!wasReloading && WeaponIsReloading(&g_PlayerData.gun))
+	{
+		PlaySE(GetWeaponDef(g_PlayerData.gun.type)->reloadSE);
 	}
 
 	// 押した瞬間を、一定時間覚えておく

@@ -347,6 +347,7 @@ static void UpdateEnemyAI(EnemyData* e, float dt)
 	if (onScreen && e->sightTimer >= ENEMY_REACTION_TIME && WeaponTryFire(&e->gun))
 	{
 		FireEnemyBullet(e, playerCenter);
+		PlaySE(SE_ENEMY_SHOT);
 		e->shootTimer = ENEMY_SHOOT_ANIM_TIME;
 
 		// 発射間隔の倍率：WeaponTryFire が足した1回分に、残りの分を足す

@@ -41,6 +41,7 @@ struct WeaponDef
 	int reserveMax;		// 予備弾の最大数（WEAPON_AMMO_INFINITEなら無限）
 	float reloadTime;	// リロードにかかる時間（秒）
 	SEType shotSE;		// 発射SE
+	SEType reloadSE;	// リロードSE
 };
 
 // 武器を持っている側（プレイヤー・敵）が持つ、弾数やリロードの状態
